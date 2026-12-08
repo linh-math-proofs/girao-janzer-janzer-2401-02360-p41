@@ -1,0 +1,41 @@
+name = "attempt_ws"
+version = "0.1.0"
+defaultTargets = ["Defs", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Defs"
+roots = ["Defs"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "Chain"
+roots = ["Chain"]
+
+[[lean_lib]]
+name = "Split"
+roots = ["Split"]
+
+[[lean_lib]]
+name = "Chunks"
+roots = ["Chunks"]
+
+[[lean_lib]]
+name = "Arith"
+roots = ["Arith"]
+
+[[lean_lib]]
+name = "Assemble"
+roots = ["Assemble"]

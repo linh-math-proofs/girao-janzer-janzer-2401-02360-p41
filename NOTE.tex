@@ -1,0 +1,221 @@
+\documentclass[reqno]{amsart}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Ordered Ramsey numbers of powers of paths are nearly quadratic}, pdfauthor={Linh V. H. Le}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\eps}{\varepsilon}
+
+\title{Ordered Ramsey numbers of powers of paths are nearly quadratic}
+\author{Linh V. H. Le}
+\email{vhlinhle@gmail.com}
+
+\begin{document}
+
+\begin{abstract}
+We prove that for every fixed $t$ and every $\eps>0$ the ordered Ramsey number of the $t$-th power of the monotone path on $n$ vertices satisfies $R_<(P_n^t,P_n^t)\le C(t,\eps)\,n^{2+\eps}$, and hence $R_<(P_n^t,P_n^t)=n^{2+o(1)}$.
+This gives a positive answer to Problem~4.1 of Gir\~ao, Janzer and Janzer, \emph{Ordered Ramsey numbers of powers of paths}, Combinatorica~46 (2026).
+\end{abstract}
+
+\maketitle
+
+\section{Result}
+
+A \emph{colouring} always means a red/blue-colouring of the edges of the complete graph on a finite totally ordered vertex set.
+For vertex-ordered graphs $G,H$, the ordered Ramsey number $R_<(G,H)$ is the smallest positive integer $N$ such that every colouring of $[N]=\{1,\dots,N\}$ contains a red copy of $G$ or a blue copy of $H$, where copies have to preserve the order of the vertices.
+Every colouring of an ordered set with at least $R_<(G,H)$ vertices then also contains such a copy (restrict it to the first $R_<(G,H)$ vertices).
+As in~\cite{GJJ}, $P_n^t$ is the graph on $[n]$ in which $i\ne j$ are adjacent if and only if $|i-j|\le t$.
+
+\begin{theorem}\label{thm:main}
+Let $t$ be a positive integer and $\eps>0$. Then there is $C'=C'(\eps,t)$ such that $R_<(P_n^t,P_n^t)\le C'n^{2+\eps}$ for all positive integers $n$.
+\end{theorem}
+
+On the other hand $R_<(P_n^t,P_n^t)>(n-1)^2$: split $[(n-1)^2]$ into $n-1$ consecutive blocks of size $n-1$ and colour the edges inside blocks red and the edges between blocks blue~\cite{ES}.
+A red copy of the monotone path $P_n^1\subseteq P_n^t$ would lie in one block, and a blue copy would meet $n$ different blocks.
+Hence $R_<(P_n^t,P_n^t)=n^{2+o(1)}$ as $n\to\infty$ for every fixed $t$, which is a positive answer to \cite[Problem~4.1]{GJJ}; the previous upper bound was $n^{4+o(1)}$ \cite[Theorem~1.1]{GJJ}.
+
+We follow the scheme of \cite[Lemma~2.1]{GJJ}.
+For vertex sets $A,B$ write $A<B$ if every element of $A$ is smaller than every element of $B$.
+Fix integers $s\ge t\ge1$.
+For $m\ge2$, a \emph{red $Q_m$} in a colouring is a sequence of vertex sets $X_1<\dots<X_m$ with $|X_1|=|X_m|=s$ and $|X_i|=t$ for $1<i<m$, such that every $X_i$ is a red clique and all edges between $X_i$ and $X_{i+1}$ are red ($1\le i<m$).
+This is exactly a red copy of the ordered graph $Q_m^{t,s}$ of \cite[Section~2]{GJJ}.
+A \emph{blue $Q_m$} is defined in the same way.
+
+\begin{proposition}\label{prop:Q}
+Let $t$ be a positive integer and $0<\eps\le1$. Then there exist an integer $s=s(\eps,t)\ge t$ and a real number $C=C(\eps,t)\ge1$ such that, for all integers $\ell,n\ge2$, every colouring of an ordered set with at least $C(\ell n)^{1+\eps}$ vertices contains a red $Q_m$ with $m\ge\ell$ or a blue $Q_m$ with $m\ge n$.
+\end{proposition}
+
+\section{Preliminaries}
+
+We write $d_R(v,S)$ and $d_B(v,S)$ for the number of red, respectively blue, neighbours of a vertex $v$ in a set $S$.
+A \emph{red tail of length $m\ge2$} is a sequence $X_1<\dots<X_{m-1}<S$ of vertex sets such that $|X_1|=s$, $|X_i|=t$ for $1<i<m$, $S\ne\emptyset$, every set is a red clique, and all edges between consecutive sets are red.
+So a red $Q_m$ is a red tail of length $m$ whose last set has size $s$, and replacing the last set of a red tail by a nonempty subset gives a red tail of the same length.
+A vertex set $Y$ is \emph{$(a,b)$-free} if the colouring restricted to $Y$ contains no red $Q_m$ with $m\ge a$ and no blue $Q_m$ with $m\ge b$; subsets of $(a,b)$-free sets are $(a,b)$-free.
+We use two simple facts.
+
+\begin{itemize}
+\item[(Q1)] \emph{A red $Q_m$ contains a red copy of $P_m^t$.} List its $2s+(m-2)t\ge m$ vertices increasingly. Every $X_i$ has at least $t$ vertices, so two vertices at distance at most $t$ in this list lie in the same set or in consecutive sets and are joined by a red edge. The first $m$ vertices of the list form the copy.
+\item[(Q2)] Let $k\ge2$. \emph{A red clique on at least $ks$ vertices contains a red $Q_k$}: cut its first $2s+(k-2)t\le ks$ vertices into consecutive blocks of sizes $s,t,\dots,t,s$. \emph{A red copy of $P_{ks}^{2s}$ contains a red $Q_k$}: cut its first $2s+(k-2)t$ vertices into consecutive blocks of sizes $s,t,\dots,t,s$; two vertices in the same block or in consecutive blocks are at distance less than $2s$ along the path, so they are joined by a red edge.
+\end{itemize}
+
+\begin{lemma}[K\H{o}v\'ari--S\'os--Tur\'an counting \cite{KST}]\label{lem:kst}
+Let $0<\lambda\le1$ and let $t\ge1$ be an integer. Let $A,B$ be the parts of a bipartite graph in which every $b\in B$ has at least $\lambda|A|$ neighbours in $A$, where $|A|\ge2t/\lambda$ and $|B|\ge t(2/\lambda)^t$. Then there are $U\subseteq A$ and $U'\subseteq B$ with $|U|=|U'|=t$ such that all $t^2$ edges between $U$ and $U'$ are present.
+\end{lemma}
+
+\begin{proof}
+Put $a=|A|$ and $d=\lceil\lambda a\rceil\ge t$. The number of pairs $(b,F)$, where $b\in B$ and $F$ is a $t$-set of neighbours of $b$, is at least $|B|\binom dt$. If no $t$-subset of $A$ had $t$ common neighbours, this number would be at most $(t-1)\binom at$. But
+\[
+\binom dt\Big/\binom at=\prod_{i=0}^{t-1}\frac{d-i}{a-i}\ \ge\ \Bigl(\frac{d-t+1}{a}\Bigr)^{t}\ \ge\ \Bigl(\lambda-\frac ta\Bigr)^{t}\ \ge\ \Bigl(\frac\lambda2\Bigr)^{t},
+\]
+so $|B|\binom dt\ge t\binom at>(t-1)\binom at$. Hence some $t$-set $U\subseteq A$ has at least $t$ common neighbours, and we let $U'$ consist of $t$ of them.
+\end{proof}
+
+\begin{lemma}[gluing, cf.\ {\cite[proof of Lemma~2.1]{GJJ}}]\label{lem:glue}
+Let $X_1<\dots<X_{m-1}<S$ be a red tail of length $m\ge2$ and let $Y_1<\dots<Y_{m'}$ be a red $Q_{m'}$, $m'\ge2$. Suppose that $U\subseteq S$ and $U'\subseteq Y_1$ satisfy $|U|=|U'|=t$, $U<U'$, and all edges between $U$ and $U'$ are red. Then
+\[
+X_1<\dots<X_{m-1}<U<U'<Y_2<\dots<Y_{m'}
+\]
+is a red $Q_{m+m'}$. The same holds with red replaced by blue.
+\end{lemma}
+
+\begin{proof}
+The order follows from $X_{m-1}<S\supseteq U$, $U<U'$ and $U'\subseteq Y_1<Y_2$. The first set $X_1$ and the last set $Y_{m'}$ have size $s$ and all other sets have size $t$. The set $U\subseteq S$ is a red clique completely red to $X_{m-1}$, the set $U'\subseteq Y_1$ is a red clique completely red to $Y_2$, and $U,U'$ are completely red to each other. There are $(m-1)+2+(m'-1)=m+m'$ sets.
+\end{proof}
+
+For the base cases we use the following theorem, exactly as in \cite[Lemma~2.1]{GJJ}.
+
+\begin{theorem}[Gishboliner, Jin and Sudakov {\cite[Theorem~1.1]{GJS}}]\label{thm:gjs}
+For all integers $p\ge2$ and $q\ge1$ there is $D=D(p,q)$ such that $R_<(K_p,P_m^q)\le Dm$ for all positive integers $m$; one can take $D=(24(p-1)^3)^{(p-1)q}$.
+\end{theorem}
+
+\begin{corollary}\label{cor:base}
+Let $s\ge t\ge1$ and $\ell_0\ge2$ be integers and put $C_0=s\,D(\ell_0s,2s)$. Let $\ell,n\ge2$. If $\ell\le\ell_0$, then every $(\ell,n)$-free set has fewer than $C_0n$ vertices. If $n\le\ell_0$, then every $(\ell,n)$-free set has fewer than $C_0\ell$ vertices.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:gjs} we have $R_<(K_{\ell_0s},P_{sn}^{2s})\le D(\ell_0s,2s)\,sn=C_0n$. So a colouring of an ordered set with at least $C_0n$ vertices contains a red $K_{\ell_0s}$, hence by (Q2) a red $Q_{\ell_0}$ with $\ell_0\ge\ell$, or a blue copy of $P_{sn}^{2s}$, hence by (Q2) a blue $Q_n$. The second statement follows by exchanging the colours.
+\end{proof}
+
+\section{Proof of Proposition~\ref{prop:Q}}
+
+Fix $t\ge1$ and $0<\eps\le1$, and define, in this order,
+\begin{gather*}
+\theta=\tfrac12\,4^{-1/\eps},\qquad \ell_0=\lceil2/\theta\rceil,\qquad \eta=\theta/16,\qquad p=\eta/4,\qquad \lambda=p/2,\qquad K=\bigl\lceil(8/\eta)^{(1+\eps)/\eps}\bigr\rceil,\\
+M=\lceil8K/(p\eta)\rceil+1,\qquad s_1=\lceil2t/\lambda\rceil,\qquad b_0=t\lceil2/\lambda\rceil^{t},\qquad s=\max\{Mb_0,\,K^2s_1,\,2s_1\},
+\end{gather*}
+then $C_0=s\,D(\ell_0s,2s)$ as in Corollary~\ref{cor:base}, and $C=\max\{C_0,\,KC_0/\eta,\,2K/\eta\}$.
+Thus $\theta\le\frac18$, $(2\theta)^{\eps}=\frac14$, $\ell_0\ge16$, $8K^{-\eps/(1+\eps)}\le\eta$ and $s\ge b_0\ge t$.
+We prove by induction on $\ell+n$ that for all integers $\ell,n\ge2$
+\begin{equation}\label{eq:P}
+\text{every $(\ell,n)$-free set has fewer than $C(\ell n)^{1+\eps}$ vertices,}
+\end{equation}
+which is the proposition.
+
+If $\ell\le\ell_0$, an $(\ell,n)$-free set has fewer than $C_0n\le C(\ell n)^{1+\eps}$ vertices by Corollary~\ref{cor:base}, and similarly if $n\le\ell_0$.
+So let $\ell,n>\ell_0$ and assume \eqref{eq:P} for all pairs with smaller sum.
+Put $g=C(\ell n)^{1+\eps}$ and suppose that some $(\ell,n)$-free set has at least $g$ vertices. Let $X$ consist of its first $N=\lceil g\rceil$ vertices, so $g\le N\le2g$ and every subset of $X$ is $(\ell,n)$-free. By the induction hypothesis,
+\begin{itemize}
+\item[(IH)] if $Y\subseteq X$ is $(a,b)$-free, where $a,b\ge2$ and $a+b<\ell+n$, then $|Y|<C(ab)^{1+\eps}$.
+\end{itemize}
+Let $\ell_1=\lceil\theta\ell\rceil$ and $\theta_1=\ell_1/\ell$. Since $\theta\ell>2$, we have $\theta\le\theta_1\le\frac32\theta\le\frac14$, $\ell_1\ge2$ and $\ell-\ell_1\ge2$. Moreover
+\begin{equation}\label{eq:theta}
+\theta_1^{1+\eps}\le\theta_1(2\theta)^{\eps}=\tfrac14\theta_1\qquad\text{and}\qquad(1-\theta_1)^{1+\eps}\le1-\theta_1 .
+\end{equation}
+
+\subsection*{Witnesses and cones}
+A \emph{witness} is a set $S\subseteq X$ with $|S|\ge s_1$ that is the last set of a red tail in $X$ of length at least $\ell_1$. Its \emph{cone} is
+\[
+\Gamma(S)=\{v\in X:\ v>\max S,\ d_R(v,S)\ge\lambda|S|\}.
+\]
+Let $A$ be the union of the cones of all witnesses and let $Z=X\setminus A$.
+
+\medskip\noindent\textbf{Claim A.} \emph{$Z$ is $(\ell_1,n)$-free, and hence $|Z|<C(\ell_1n)^{1+\eps}=\theta_1^{1+\eps}g$ by \textup{(IH)}.}
+
+Suppose that $Z$ contains a red $Q_m$ with $m\ge\ell_1$ and sets $X_1<\dots<X_m$. Let $S^-$ consist of the first $\lfloor s/2\rfloor\ge s_1$ vertices of $X_m$. Then $X_1<\dots<X_{m-1}<S^-$ is a red tail of length $m\ge\ell_1$, so $S^-$ is a witness. Take $v\in X_m\setminus S^-$. Then $v>\max S^-$ and $d_R(v,S^-)=|S^-|$, so $v\in\Gamma(S^-)\subseteq A$, contradicting $v\in Z$.
+
+\subsection*{Greedy cones}
+If there is no witness, put $A^M=\emptyset$. Otherwise choose witnesses $S_1,\dots,S_M$ one by one so that $S_j$ maximises $\varphi_j=|\Gamma(S_j)\setminus\bigcup_{i<j}\Gamma(S_i)|$ among all witnesses, and put $A^M=\bigcup_{i\le M}\Gamma(S_i)$. Let $W=A\setminus A^M$, so that $X$ is the disjoint union of $Z$, $A^M$ and $W$. The numbers $\varphi_j$ are non-increasing and sum to $|A^M|\le N$, so $\varphi_M\le N/M$, and by the choice of $S_M$
+\begin{itemize}
+\item[(T)] $|\Gamma(S)\cap W|\le|\Gamma(S)\setminus\bigcup_{i<M}\Gamma(S_i)|\le\varphi_M\le N/M$ for every witness $S$.
+\end{itemize}
+
+\medskip\noindent\textbf{Claim B.} \emph{$A^M$ is $(\ell-\ell_1,n)$-free, and hence $|A^M|<C((\ell-\ell_1)n)^{1+\eps}=(1-\theta_1)^{1+\eps}g$ by \textup{(IH)}.}
+
+Suppose that $A^M$ contains a red $Q_{m'}$ with $m'\ge\ell-\ell_1$ and sets $Y_1<\dots<Y_{m'}$. As $|Y_1|=s\ge Mb_0$, some cone $\Gamma(S_i)$ contains a set $Y'\subseteq Y_1$ with $|Y'|\ge b_0\ge t(2/\lambda)^t$. Every $y\in Y'$ satisfies $y>\max S_i$ and has at least $\lambda|S_i|$ red neighbours in $S_i$, and $|S_i|\ge s_1\ge2t/\lambda$. By Lemma~\ref{lem:kst}, applied to the red edges between $S_i$ and $Y'$, there are $U\subseteq S_i$ and $U'\subseteq Y'$ of size $t$ that are completely red to each other, and $U<U'$. Let $X_1<\dots<X_{m-1}<S_i$ be a red tail of length $m\ge\ell_1$. By Lemma~\ref{lem:glue}, $X$ contains a red $Q_{m+m'}$ with $m+m'\ge\ell$, a contradiction.
+
+\subsection*{Case I: $|W|<\eta N$}
+By Claims A and B and \eqref{eq:theta},
+\[
+(1-\eta)N<|Z|+|A^M|<\bigl(\theta_1^{1+\eps}+(1-\theta_1)^{1+\eps}\bigr)g\le\bigl(1-\tfrac34\theta_1\bigr)g\le\bigl(1-\tfrac34\theta\bigr)g ,
+\]
+and $\eta<\frac34\theta$ gives $N<g$, a contradiction.
+
+\subsection*{Case II: $|W|\ge\eta N$}
+Write $W=\{u_1<u_2<\cdots\}$, let $w=\lfloor|W|/K\rfloor$ and $W_a=\{u_i:(a-1)w<i\le aw\}$ for $a=1,\dots,K$. These \emph{chunks} satisfy $W_1<\dots<W_K$ and $|W_a|=w$, and fewer than $K$ vertices of $W$ lie in no chunk. As $N\ge g\ge C\ge2K/\eta$, we have $w\ge\eta N/K-1\ge\eta N/(2K)$. Let $V$ be the set of all vertices $v$ that lie in some chunk $W_a$ and satisfy $d_R(v,W_b)\ge pw$ for some $b>a$, and let $B^*=(W_1\cup\dots\cup W_K)\setminus V$.
+
+\medskip\noindent\textbf{Claim C.} \emph{$V$ is $(\ell_1,n)$-free, and hence $|V|<\theta_1^{1+\eps}g$ by \textup{(IH)}.}
+
+Suppose that $V$ contains a red $Q_m$ with $m\ge\ell_1$ and sets $X_1<\dots<X_m$. Each $v\in X_m$ lies in a chunk $W_{a(v)}$ and satisfies $d_R(v,W_{b(v)})\ge pw$ for some $b(v)>a(v)$. By the pigeonhole principle there are $a<b$ and a set $S_0\subseteq X_m$ with $|S_0|\ge s/K^2\ge s_1$ such that $a(v)=a$ and $b(v)=b$ for all $v\in S_0$. Then $X_1<\dots<X_{m-1}<S_0$ is a red tail of length $m\ge\ell_1$, so $S_0$ is a witness, and every vertex of $W_b$ is larger than $\max S_0$. Let $\Gamma'=\{u\in W_b:d_R(u,S_0)\ge\lambda|S_0|\}\subseteq\Gamma(S_0)\cap W$. Counting the red edges between $S_0$ and $W_b$ gives $pw|S_0|\le|\Gamma'||S_0|+(w-|\Gamma'|)\lambda|S_0|$, so
+\[
+|\Gamma'|\ \ge\ \frac{p-\lambda}{1-\lambda}\,w\ \ge\ \frac p2\,w\ \ge\ \frac{p\eta N}{4K}\ >\ \frac NM
+\]
+by the choice of $M$. This contradicts (T).
+
+\medskip\noindent\textbf{Claim D.} \emph{$|B^*|\le3\eta g$.}
+
+Write $B^*_a=B^*\cap W_a$. By the definition of $V$,
+\begin{itemize}
+\item[(P)] if $x\in B^*_{a_0}$ and $a>a_0$, then $d_R(x,W_a)<pw$.
+\end{itemize}
+We go through the chunks $a=1,\dots,K$ and maintain a \emph{current structure}, which is either empty or a blue $Q_m$ in $W_1\cup\dots\cup W_{a-1}$ whose last set $T$ is contained in $B^*_{a_0}$ for some $a_0<a$. At step $a$ let $D_a=B^*_a$ if the current structure is empty, and $D_a=\{v\in B^*_a:d_B(v,T)\ge\lambda|T|\}$ otherwise. Let $k_a$ be the largest $k\ge2$ such that $D_a$ contains a blue $Q_k$, and let $k_a=0$ if $D_a$ contains no blue $Q_k$ at all. If $k_a=0$, the current structure is not changed. If $k_a\ge2$, fix a blue $Q_{k_a}$ in $D_a$ with sets $Y_1<\dots<Y_{k_a}$. If the current structure is empty, it becomes this $Q_{k_a}$. Otherwise every vertex of $Y_1$ has at least $\lambda|T|$ blue neighbours in $T$, and $T<Y_1$ because $T\subseteq W_{a_0}<W_a$. Since $|T|=s\ge s_1\ge2t/\lambda$ and $|Y_1|=s\ge b_0$, Lemma~\ref{lem:kst} gives $U\subseteq T$ and $U'\subseteq Y_1$ of size $t$ that are completely blue to each other, and Lemma~\ref{lem:glue} turns the current blue $Q_m$ and the new $Q_{k_a}$ into a blue $Q_{m+k_a}$, which becomes the current structure. In both cases the new last set is $Y_{k_a}\subseteq B^*_a$. At the end the current structure, if it is not empty, is a blue $Q_m$ in $X$ with $m=\sum_ak_a$. Since $X$ is $(\ell,n)$-free,
+\begin{equation}\label{eq:sum}
+\sum_{a=1}^{K}k_a\le n-1 .
+\end{equation}
+
+We now bound $|B^*_a|$. If the current structure at step $a$ is not empty, let $E_a=B^*_a\setminus D_a$. Each $v\in E_a$ has more than $(1-\lambda)|T|$ red neighbours in $T$, while by (P) there are fewer than $|T|pw$ red edges between $T$ and $W_a$. Hence $|E_a|<pw/(1-\lambda)\le2pw$. So in all cases
+\[
+|B^*_a|\le|D_a|+2pw\qquad\text{and}\qquad|B^*_a|\le w .
+\]
+The set $D_a\subseteq X$ contains no red $Q_m$ with $m\ge\ell$, and by the maximality of $k_a$ it contains no blue $Q_m$ with $m\ge k_a+1$ if $k_a\ge2$, and no blue $Q_m$ at all if $k_a=0$. Therefore:
+\begin{itemize}
+\item if $k_a=0$, then $D_a$ is $(\ell,2)$-free and $|D_a|<C_0\ell$ by Corollary~\ref{cor:base};
+\item if $2\le k_a\le n-2$, then $D_a$ is $(\ell,k_a+1)$-free and $|D_a|<C(\ell(k_a+1))^{1+\eps}\le4C(\ell k_a)^{1+\eps}$ by (IH), because $(k+1)/k\le\frac32$ and $(\frac32)^2<4$;
+\item if $k_a=n-1$, then $|B^*_a|\le w\le N/K\le g\le4C(\ell(n-1))^{1+\eps}$, because $K\ge2$, $n\ge3$ and $(\frac23)^2>\frac14$.
+\end{itemize}
+With $\psi(k)=\min\{4C(\ell k)^{1+\eps},\,w\}$ we obtain $|B^*_a|\le\psi(k_a)+2pw$ whenever $k_a\ge2$, and therefore
+\begin{equation}\label{eq:B}
+|B^*|\ \le\ KC_0\ell+\sum_{a:\,k_a\ge2}\psi(k_a)+2pKw .
+\end{equation}
+Since $\min\{x,y\}\le x^{1/(1+\eps)}y^{\eps/(1+\eps)}$ for $x,y>0$, we have $\psi(k)\le(4C)^{1/(1+\eps)}\,\ell k\,w^{\eps/(1+\eps)}$. By \eqref{eq:sum}, $C^{1/(1+\eps)}\ell n=g^{1/(1+\eps)}$ and $w\le2g/K$,
+\[
+\sum_{a:\,k_a\ge2}\psi(k_a)\ \le\ (4C)^{\frac1{1+\eps}}\,\ell n\,w^{\frac{\eps}{1+\eps}}\ \le\ 4\,g^{\frac1{1+\eps}}\Bigl(\frac{2g}{K}\Bigr)^{\frac{\eps}{1+\eps}}\ \le\ 8\,g\,K^{-\frac{\eps}{1+\eps}}\ \le\ \eta g .
+\]
+Also $KC_0\ell\le\eta C\ell\le\eta g$ by the choice of $C$, and $2pKw\le2p|W|\le2pN\le4pg=\eta g$. Now \eqref{eq:B} gives Claim~D.
+
+\subsection*{Conclusion of Case II}
+Since $K\le\eta C\le\eta g$, Claims C and D give $|W|<|V|+|B^*|+K<\theta_1^{1+\eps}g+4\eta g$. With Claims A and B, \eqref{eq:theta} and $4\eta=\frac14\theta\le\frac14\theta_1$,
+\[
+N=|Z|+|A^M|+|W|<\bigl(2\theta_1^{1+\eps}+(1-\theta_1)^{1+\eps}+4\eta\bigr)g\le\bigl(\tfrac12\theta_1+1-\theta_1+\tfrac14\theta_1\bigr)g<g ,
+\]
+a contradiction. Both cases are impossible, so \eqref{eq:P} holds for $(\ell,n)$. This proves Proposition~\ref{prop:Q}. \qed
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Let $\eps'=\min\{\eps/2,1\}$ and let $s$ and $C$ be given by Proposition~\ref{prop:Q} for $t$ and $\eps'$. Let $n\ge2$ and $N=\lceil Cn^{2+2\eps'}\rceil$. By Proposition~\ref{prop:Q} with $\ell=n$, every colouring of $[N]$ contains a red $Q_m$ or a blue $Q_m$ with $m\ge n$, hence by (Q1) a monochromatic copy of $P_m^t$, whose first $n$ vertices form a monochromatic copy of $P_n^t$. Therefore $R_<(P_n^t,P_n^t)\le N\le Cn^{2+2\eps'}+1\le(C+1)n^{2+\eps}$. As $R_<(P_1^t,P_1^t)=1$, the theorem holds with $C'=C+1$. \qed
+
+\section*{Verification and Acknowledgments}
+AI tools alongside formal and computational checks were used in working out and verifying the results in this note.
+
+\begin{thebibliography}{9}
+\bibitem{ES} P.~Erd\H{o}s and G.~Szekeres, \emph{A combinatorial problem in geometry}, Compositio Math.\ \textbf{2} (1935), 463--470.
+\bibitem{GJJ} A.~Gir\~ao, B.~Janzer and O.~Janzer, \emph{Ordered Ramsey numbers of powers of paths}, Combinatorica \textbf{46} (2026), Paper No.~27. \url{https://doi.org/10.1007/s00493-026-00223-0}
+\bibitem{GJS} L.~Gishboliner, Z.~Jin and B.~Sudakov, \emph{Ramsey problems for monotone paths in graphs and hypergraphs}, Combinatorica \textbf{44} (2024), 509--529.
+\bibitem{KST} T.~K\H{o}v\'ari, V.~T.~S\'os and P.~Tur\'an, \emph{On a problem of K.~Zarankiewicz}, Colloq.\ Math.\ \textbf{3} (1954), 50--57.
+\end{thebibliography}
+
+\end{document}
