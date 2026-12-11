@@ -39,3 +39,7 @@ roots = ["Arith"]
 [[lean_lib]]
 name = "Assemble"
 roots = ["Assemble"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
