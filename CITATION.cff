@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "Ordered Ramsey numbers of powers of paths are nearly quadratic"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "We prove that for every fixed t and every >0 the ordered Ramsey number of the t-th power of the monotone path on n vertices satisfies R_<(P_n^t,P_n^t)≤ C(t,) n^2+, and hence R_<(P_n^t,P_n^t)=n^2+o(1). This gives a positive answer to Problem 4.1 of Gir\\ ao, Janzer and Janzer, Ordered Ramsey numbers of powers of paths, Combinatorica 46 (2026)."
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/girao-janzer-janzer-2401-02360-p41"
+date-released: "2026-12-11"
+keywords:
+  - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+references:
+  - type: article
+    title: "On the ordered Ramsey numbers of graphs with bounded degree"
+    identifiers:
+      - type: other
+        value: "arXiv:2401.02360"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2401.02360"
